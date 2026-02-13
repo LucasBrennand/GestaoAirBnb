@@ -27,27 +27,32 @@ const cards = [
 
 function CarroselContainer() {
   return (
-    <section className="flex flex-col bg-gray-100 p-3 justify-center shadow-xs items-center text-center">
+    <section className="flex flex-col bg-gray-100 p-4 md:p-8 justify-center shadow-xs items-center text-center">
       <div className="p-3">
-        <h1 className="text-2xl border-b-2 border-gray-200 p-3 font-bold text-blue-950 max-w-200">
+        <h1 className="text-2xl md:text-3xl border-b-2 border-gray-200 p-3 font-bold text-blue-950 max-w-2xl">
           Transforme seu Imóvel em um Airbnb de Sucesso.
         </h1>
-        <h2 className="p-1">Serviços profissionais para os seus Hospedagens</h2>
+        <h2 className="p-1 text-base md:text-lg">
+          Serviços profissionais para as suas Hospedagens
+        </h2>
       </div>
-      <div className="grid gap-16 justify-center items-center grid-cols-3 auto-cols-auto w-[70%]">
+      <div className="grid gap-8 md:gap-16 justify-center items-center grid-cols-1 md:grid-cols-2 lg:grid-cols-3 auto-cols-auto w-full max-w-6xl">
         {cards.map((card) => {
           return (
-            <div className="flex flex-col h-70 shadow-xs bg-white">
+            <div
+              key={card.id}
+              className="flex flex-col shadow-lg bg-white rounded-lg overflow-hidden"
+            >
               <img
-                className="h-60"
+                className="w-full h-auto"
                 src={card.imagem}
                 alt={card.imagemDescricao}
               />
               <div className="p-4 flex flex-col justify-center items-center">
-                <h3 className="border-b-2 border-gray-100 p-2 w-50 font-bold text-blue-950">
+                <h3 className="border-b-2 border-gray-100 p-2 font-bold text-blue-950 text-lg md:text-xl">
                   {card.title}
                 </h3>
-                <h4>{card.descricao}</h4>
+                <h4 className="text-base">{card.descricao}</h4>
               </div>
             </div>
           );
